@@ -1,3 +1,5 @@
+import { shippingGuides } from "./service-guides";
+
 export type ContentBlock = { heading: string; text: string };
 export type Checklist = { heading: string; items: string[] };
 export type Entry = {
@@ -36,6 +38,9 @@ export const services: Entry[] = [
       block("Start with the shipment", "List the number of pieces or pallets, total weight, and the dimensions of the largest piece. Include whether the freight can be stacked and whether it needs special handling."),
       block("Share the route and timing", "Provide pickup and delivery cities and states, preferred dates, and any appointment windows. Tell us if either location has restricted truck access or needs specific loading equipment."),
       block("Confirm the plan", "We review the shipment details with you so timing, equipment fit, and site requirements can be discussed before you commit."),
+      block("One-time and recurring moves", "For a one-time transfer, share the exact shipment and dates. For repeat moves, include the expected frequency, typical volume, seasonal changes, and deadlines that stay the same from one shipment to the next."),
+      block("Changes that affect the quote", "If the load size, route, appointment, or required equipment changes, send the updated details with the original shipment reference. A change to one of those details can affect the plan or availability."),
+      block("Receiving and documentation", "Verify whether the receiver needs a purchase order, booking reference, or specific delivery documentation. Include that information with gate instructions and the receiving contact so the driver and facility have the same details."),
     ],
     checklist: checklist("Build your freight request", "Pickup and delivery locations", "Packed dimensions and total weight", "Earliest pickup and required delivery date", "Stacking, loading, and access constraints"),
     service: "freight-transportation",
@@ -47,6 +52,8 @@ export const services: Entry[] = [
     blocks: [
       block("Coordinate both locations", "Identify who will release freight at pickup and who will receive it at delivery. Provide check-in instructions and call out any appointment or delivery reference requirements."),
       block("Identify dependencies early", "Tell us when the freight will be ready, which dates are fixed, and who needs to know if a pickup or receiving window changes."),
+      block("Build a clear shipment handoff", "List who owns booking, warehouse release, and delivery acceptance. If each location uses a different reference, provide both and explain which one is needed at check-in."),
+      block("Coordinate multiple shipments", "For a program with more than one move, provide the sequence, expected release dates, and deadlines. Identify which moves are independent and which depend on another shipment or a receiving appointment."),
       block("Bring the details together", "Review routing, timing, and handling requirements with JB before pickup so the shipping and receiving teams have the same plan."),
     ],
     checklist: checklist("Coordinate both ends of the route", "Shipping and receiving contacts", "Appointment and reference numbers", "Check-in and gate instructions", "Who to update when plans change"),
@@ -61,6 +68,8 @@ const industryEntries: Entry[] = [
     blocks: [
       block("Tie pickup to production", "Share the earliest time the shipment can be released and flag any delivery deadline tied to a production run or assembly schedule."),
       block("Describe the freight", "Include the weight and dimensions of each oversized item, how it is packed, and any loading or unloading equipment available at each location."),
+      block("Protect the production handoff", "Confirm which facility is responsible for loading and whether materials must be staged in a particular order. If a plant needs a delivery before a shift begins, share the exact receiving window and identify the person who can accept any change."),
+      block("Plan repeat shipments", "For a recurring move, distinguish between standard replenishment and time-sensitive exceptions. Share typical pallet counts, changing production schedules, and which details the receiver requires on its paperwork."),
     ],
   },
   {
@@ -69,6 +78,8 @@ const industryEntries: Entry[] = [
     blocks: [
       block("Check jobsite access", "Confirm the correct gate, the on-site contact, and whether road conditions, turns, or unloading space could affect truck access."),
       block("Plan for unloading", "Share material dimensions and packaging, the receiving window, and who will provide the unloading equipment at delivery."),
+      block("Coordinate with the crew", "Ask the site team when it can dedicate staff to unloading and whether another contractor shares the receiving area. Share a staging location and an alternate contact for changes in access or weather."),
+      block("Prepare for changes at the site", "Access routes can change as a project progresses. Verify the gate, dimensions, and unloading arrangements each time the site configuration changes, and use the same job reference across shipping and receiving."),
     ],
   },
   {
@@ -77,6 +88,8 @@ const industryEntries: Entry[] = [
     blocks: [
       block("Confirm the receiving window", "Check whether the location accepts walk-in deliveries or requires a booked appointment. Include store hours and any receiving restrictions."),
       block("Match freight to the order", "Share pallet or carton counts, purchase-order references, and any delivery documentation the receiving team expects."),
+      block("Separate orders within a load", "Shipment labels should make each destination and order easy to identify. If a mixed load serves multiple stores, share the stop sequence and note whether freight needs to be loaded in reverse delivery order."),
+      block("Check store access before quoting", "A distribution center may have full docks, while a store may require a smaller receiving window or different unloading arrangements. Confirm the location's receiving setup before selecting equipment."),
     ],
   },
   {
@@ -85,6 +98,8 @@ const industryEntries: Entry[] = [
     blocks: [
       block("Share facility instructions", "Include the correct entrance, dispatch or dock contact, appointment reference, and any requirements for drivers checking in."),
       block("Account for the freight profile", "List total weight, pallet dimensions, pallet count, and any loading pattern or stackability requirements."),
+      block("Coordinate transfer windows", "Set the transfer window around when inventory is released and how soon the receiving facility can accept it. If the appointment depends on another inbound shipment, include a contact who can update both sites."),
+      block("Share reference and check-in details", "Record the load ID, destination door or yard instructions, and any facility paperwork used to verify delivery. Make sure both teams agree which reference appears on the shipping documents."),
     ],
   },
   {
@@ -93,6 +108,8 @@ const industryEntries: Entry[] = [
     blocks: [
       block("Describe both sites", "Identify whether pickup and delivery are at a warehouse, office, or other commercial site. Confirm truck access and available loading equipment."),
       block("Share practical constraints", "Include the freight-ready date, receiving hours, and an on-site contact who can answer pickup or delivery questions."),
+      block("Distinguish a dock from a delivery entrance", "A commercial address may have a separate delivery entrance or restricted access for large vehicles. Give the receiving contact and loading instructions for the actual delivery point."),
+      block("Plan one-time and repeat deliveries", "For a one-time move, describe the complete shipment. For a regular route, share typical parcel or pallet dimensions, how volume changes, and the receiving hours that hold week to week."),
     ],
   },
 ];
@@ -103,6 +120,8 @@ const equipment: Entry[] = [
     checklist: checklist("Review each site", "Gate height and width", "Turning and staging space", "Dock location and loading method"),
     blocks: [
       block("Verify truck access", "Check gate clearance, turning space, road restrictions, and staging areas. Let the team know if pickup and delivery have different access constraints."),
+      block("Review the dock approach", "Check whether the truck approaches from the street or through a yard, what turning space is available, and whether a second truck can wait on site. Share any rules the driver must follow before entering the loading area."),
+      block("Plan for the receiving facility", "Confirm which facility will unload the freight and what equipment it has. Note whether the receiver handles the same pallet dimensions and loading orientation as the shipper."),
       block("Confirm equipment for your shipment", "Share dimensions, weight, and loading method with your quote request so suitability and availability can be reviewed for the specific move."),
     ],
   },
@@ -111,6 +130,8 @@ const equipment: Entry[] = [
     checklist: checklist("Measure and describe your freight", "Dimensions with packaging included", "Stacking and orientation limits", "Special handling and temperature requirements"),
     blocks: [
       block("Measure the packed freight", "Include pallets, crates, and any overhang in the dimensions. Tell us whether the freight must travel upright or has limits on stacking."),
+      block("Discuss loading methods", "Share whether pallets are loaded from a dock, with a forklift at ground level, or by another arrangement. Confirm the unloading setup at delivery and include any access constraints."),
+      block("Document the shipment layout", "For mixed cargo, list the piece count and size by type and explain which pieces can be stacked or must remain upright. Include any destination-specific unloading order if a shipment has several stops."),
       block("Flag special requirements", "Mention temperature, handling, or securement requirements early. Ask about equipment suitability before finalizing shipment arrangements."),
     ],
   },
@@ -155,6 +176,7 @@ const projectExamples: Entry[] = [
       block("The scenario", "A distribution team needs to move palletized inventory to a receiving warehouse. The pickup team can release the load during one shift, while the destination schedules individual dock appointments."),
       block("The planning approach", "Match the pickup-ready window to the delivery appointment. Record pallet dimensions and stackability, verify who is loading and unloading, and give both teams the same shipment reference."),
       block("The handoff", "Confirm which contact can adjust the receiving appointment if pickup timing changes. Use that information to keep the shipping and receiving teams aligned before the freight moves."),
+      block("What could change the plan?", "A late inventory release could push pickup past its window. Before booking, identify which part of the schedule can move and whether the receiver can offer a backup appointment. If packaging or pallet counts change, review equipment fit again."),
     ],
   },
   {
@@ -165,6 +187,7 @@ const projectExamples: Entry[] = [
       block("The scenario", "A site needs a materials delivery during a short unloading window. Trucks use a designated gate, and the receiving crew needs advance notice to prepare the unloading area."),
       block("The planning approach", "Check the approach, turning space, dimensions, and unloading arrangements. Document the site contact, gate instructions, and time the crew is available."),
       block("The handoff", "Share a confirmed arrival window with the site contact and agree on how to communicate changes. Review access and unloading readiness before finalizing the move."),
+      block("What could change the plan?", "A blocked approach or unavailable unloading crew may mean the truck needs a different arrival window. Confirm where the truck could safely wait and which person can approve revised site access."),
     ],
   },
 ];
@@ -178,7 +201,7 @@ export const sections: Record<string, Section> = {
       block("Keep communication clear", "We work with your team to establish pickup and delivery expectations. Share any changes in shipment timing or requirements so the plan can be reviewed before freight moves."),
     ],
   },
-  services: { title: "Freight services", description: "Explore freight transportation and logistics support, then tell us what you need to move.", image: highway, entries: services,
+  services: { title: "Freight services", description: "Explore freight transportation and logistics support, then tell us what you need to move.", image: highway, entries: [...services, ...shippingGuides],
     blocks: [block("Which service fits?", "Start with freight transportation when you need to move cargo. Choose logistics support when appointment scheduling, facility instructions, and coordination between teams are the main questions.")],
   },
   industries: { title: "Industries we serve", description: "Plan around the timelines, facility requirements, and cargo details that matter to your business.", image: distribution, entries: industryEntries,
@@ -199,10 +222,15 @@ export const sections: Record<string, Section> = {
     block("Can I request an appointment window?", "Include your preferred window and identify any fixed deadlines. Scheduling is reviewed when discussing the shipment."),
     block("What if my shipment details change?", "Update the cargo, timeline, or contact details and share the revised request. If you already have a quote, identify the shipment so the changes can be reviewed against the original plan."),
     block("When is transportation confirmed?", "A quote request starts the planning conversation. Confirm rates, equipment, and pickup and delivery arrangements with JB before scheduling transportation."),
+    block("How do I compare dedicated and shared trailer space?", "Compare the amount of space the shipment needs, whether it can be stacked, and how sensitive it is to handoffs. Share the dimensions and delivery requirements so availability can be reviewed for your route."),
+    block("What if there is no loading dock?", "Explain how freight will be loaded and unloaded at each location. Include whether a forklift or other equipment is available, who provides it, and any limited truck access."),
+    block("What counts as a fixed delivery requirement?", "A fixed requirement may be a booked dock appointment, a limited jobsite unloading window, or a deadline tied to production. Provide the exact day and time, including the time zone, and say whether the receiver accepts alternatives."),
     block("How does the quote form work?", "The form creates a draft you can download. When a quote inbox is available, you can also open a prefilled message in your email app."),
   ] },
   contact: { title: "Contact JB Trucking Services", description: "For freight inquiries, start with your route, timing, and shipment requirements.", blocks: [
     block("What to share in your inquiry", "Include your company, preferred contact method, and a short description of what you need. If the question is about a shipment, add the pickup and delivery locations and any fixed dates."),
+    block("Questions about a recurring route", "Tell us how often freight moves, the typical cargo profile, and any standard appointment windows. Include which details vary so the conversation covers both the usual shipment and common exceptions."),
+    block("Following up on an inquiry", "Include the shipment reference or the original route and dates when following up. If the freight, timing, or contact details have changed, identify the specific update so it can be reviewed against the original request."),
     block("Shipment and service inquiries", "Use the quote form to prepare your shipment details. For questions about coverage, equipment, or timing, include your question under shipment requirements."),
   ] },
   "privacy-policy": { title: "Privacy policy", description: "Draft for company review before publication.", draft: true, blocks: [

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContentBlocks, EntryList, InteriorHero, QuoteBand } from "@/components/interior";
-import { getSection, sections } from "@/lib/site-content";
+import { AboutNextSteps, FleetScenarios, SectionEditorial, ShippingOptions } from "@/components/section-editorial";
+import { getSection, sections, services } from "@/lib/site-content";
 import { pageMetadata } from "@/lib/metadata";
 
 type Props = { params: Promise<{ section: string }> };
@@ -32,7 +33,12 @@ export default async function SectionPage({ params }: Props) {
     <main id="main">
       <InteriorHero {...content} path={`/${section}`} />
       {content.blocks && <ContentBlocks blocks={content.blocks} accordion={section === "faq"} checklist={content.checklist} />}
-      {!!content.entries?.length && <EntryList entries={content.entries} section={section} heading={listingHeadings[section]} />}
+      {section === "services" && <EntryList entries={services} section={section} heading={listingHeadings[section]} />}
+      <SectionEditorial section={section} />
+      {section !== "services" && !!content.entries?.length && <EntryList entries={content.entries} section={section} heading={listingHeadings[section]} />}
+      {section === "services" && <ShippingOptions />}
+      {section === "about" && <AboutNextSteps />}
+      {section === "fleet" && <FleetScenarios />}
       {section === "contact" && contactEmail && (
         <div className="shell interior-content"><h2>Email us</h2><a className="text-link" href={`mailto:${contactEmail}`}>{contactEmail}</a></div>
       )}

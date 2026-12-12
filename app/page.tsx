@@ -56,7 +56,7 @@ export default function Home() {
             <h2>About us</h2>
             <p className="lead">Reliable transportation starts with understanding what you need to move.</p>
             <p>JB Trucking Services helps businesses coordinate freight transportation and logistics. We focus on professional service, clear communication, and a transportation plan that accounts for your cargo, timing, and delivery requirements.</p>
-            <Link className="text-link" href="/about">About JB Trucking <ArrowUpRight size={18} /></Link>
+            <Link className="text-link" href="/about">Learn how we work <ArrowUpRight size={18} /></Link>
           </Reveal>
           <Reveal className="photo about-photo">
             <Image src="/images/dock.webp" alt="A semi-truck beside a freight loading dock" fill sizes="(max-width: 760px) 100vw, 48vw" />
@@ -79,6 +79,10 @@ export default function Home() {
                   <Link className="text-link" href={`/services/${slug}`}>Explore service <ArrowUpRight size={18} /></Link>
                 </Reveal>
               ); })}
+            </div>
+            <div className="services-next">
+              <p>Comparing dedicated or shared trailer space, or planning a longer or shorter route?</p>
+              <Link className="text-link" href="/services#planning-guides">Compare shipment options <ArrowUpRight size={18} /></Link>
             </div>
           </div>
         </section>
