@@ -14,7 +14,7 @@ function resolveOrigin(value: string) {
 export const origin = configuredOrigin ? resolveOrigin(configuredOrigin) : undefined;
 export const indexableEnvironment = Boolean(origin) && (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production");
 export const siteName = "JB Trucking Services";
-export const defaultSocialImage = "/images/highway.webp";
+export const defaultSocialImage = "/images/jb-highway.webp";
 
 type PageOptions = {
   draft?: boolean;

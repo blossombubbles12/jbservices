@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { brandPhotography } from "@/lib/detail-topics";
 import { editorialBySection, shippingGuides } from "@/lib/service-guides";
 import { EntryList } from "./interior";
 import { Reveal } from "./reveal";
@@ -59,6 +60,10 @@ const fleetChecks = [
 export function FleetScenarios() {
   return (
     <section className="shell interior-content">
+      <figure className="fleet-dock-figure">
+        <div className="photo fleet-photo"><Image src={brandPhotography.dock.src} alt={brandPhotography.dock.alt} fill sizes="(max-width: 1240px) 100vw, 1200px" /></div>
+        <figcaption className="photo-caption">{brandPhotography.dock.caption}</figcaption>
+      </figure>
       <h2>Equipment questions by shipment</h2>
       <p className="lead fleet-scenario-intro">Use the scenario that matches your delivery to gather the details that affect truck and trailer fit.</p>
       <div className="fleet-scenarios">

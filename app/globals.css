@@ -333,3 +333,24 @@ html:has(.drawer[open]) { overflow: hidden; }
 }
 .fleet-scenario-intro { margin-block: 14px 22px; color: var(--muted); }
 .fleet-scenarios { max-width: 860px; }
+
+.detail-editorial { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; gap: clamp(24px, 4vw, 56px); }
+.detail-scenario { align-self: center; }
+.detail-scenario h2 { font-size: clamp(2.3rem, 5vw, 4.7rem); }
+.detail-scenario .lead, .detail-answer p { margin-top: 16px; }
+.detail-figure figcaption { margin-top: 10px; color: var(--muted); font-size: .875rem; }
+.detail-decisions { grid-column: 1 / -1; }
+.detail-decisions h3 { margin-bottom: 17px; }
+.detail-decisions dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: clamp(20px, 3vw, 40px); }
+.detail-decisions dt { font-weight: 750; }
+.detail-decisions dd { margin: 6px 0 0; color: var(--muted); }
+.detail-answer { grid-column: 1 / -1; padding: clamp(22px, 4vw, 45px); color: var(--white); background: var(--navy); }
+@media (max-width: 760px) {
+  .detail-editorial { grid-template-columns: minmax(0, 1fr); }
+}
+.photo-caption { margin-top: 10px; color: var(--muted); font-size: .875rem; }
+.fleet-dock-figure { margin-bottom: clamp(30px, 5vw, 65px); }
+.slider-image[data-slide="0"] { object-position: right 48%; }
+@media (max-width: 680px) {
+  .slider-image[data-slide="0"] { object-position: 100% 20%; }
+}

@@ -1,3 +1,4 @@
+import { brandPhotography } from "./detail-topics";
 import type { ContentBlock, Entry } from "./site-content";
 
 export const shippingGuides: Entry[] = [
@@ -68,7 +69,7 @@ export const editorialBySection: Partial<Record<string, Editorial>> = {
   fleet: {
     title: "Match the equipment to the move",
     intro: "A well-defined equipment requirement starts with packed cargo measurements and a look at how the freight will be loaded and received.",
-    image: { src: "/images/dock.webp", alt: "Illustrative semi-trailer alongside a warehouse dock", caption: "Illustrative equipment and dock setup. The loading arrangement depends on the shipment." },
+    image: brandPhotography.team,
     blocks: [
       { heading: "Tractor access at both locations", text: "Measure gate openings and identify tight turns, staging restrictions, and overhead clearance. Provide the actual truck entrance and let us know if a facility requires a check-in procedure or has an assigned dock." },
       { heading: "Trailer space and freight protection", text: "An enclosed trailer is one arrangement to discuss for packaged cargo where weather protection matters. Oversized pieces, unusual loading methods, or special handling need a separate discussion about equipment fit and availability." },
@@ -78,7 +79,7 @@ export const editorialBySection: Partial<Record<string, Editorial>> = {
   services: {
     title: "From a freight request to a workable plan",
     intro: "Use the service pages to decide where to start. Then review the shipment planning guides if you are comparing load types, a specific route, or a recurring delivery.",
-    image: { src: "/images/distribution.webp", alt: "Illustrative truck and trailer at a distribution center", caption: "Pickup and delivery planning includes the people, facilities, and equipment involved at both ends." },
+    image: brandPhotography.dock,
     blocks: [
       { heading: "Start with your freight profile", text: "The type of cargo, volume, packed dimensions, and delivery commitment affect which arrangements are worth discussing. A partial pallet shipment has different requirements from freight that needs exclusive trailer space or a specific unloading sequence." },
       { heading: "Make the handoff explicit", text: "Agree on appointment windows and shipment references. Include any site access constraints and tell us who will be responsible for loading and unloading. Those details matter even when the route seems straightforward." },
@@ -88,7 +89,7 @@ export const editorialBySection: Partial<Record<string, Editorial>> = {
   industries: {
     title: "The delivery environment shapes the plan",
     intro: "The same pallet can have very different receiving requirements at a store, an active jobsite, or a large distribution center.",
-    image: { src: "/images/dock.webp", alt: "Illustrative freight trailer pulled up to a dock", caption: "Loading and receiving instructions should be checked for each location." },
+    image: brandPhotography.jobsite,
     blocks: [
       { heading: "Manufacturing and distribution", text: "Manufacturing moves can depend on production release and inbound material deadlines. Distribution centers often add appointment numbers, carrier entrances, staging rules, and dock instructions. Include the requirements from each facility." },
       { heading: "Construction and retail", text: "Jobsite deliveries can depend on gate access and an unloading crew, while store deliveries often follow receiving hours and purchase-order requirements. Identify who has authority to release or receive the shipment at each stop." },

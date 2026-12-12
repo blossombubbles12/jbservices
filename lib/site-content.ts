@@ -1,3 +1,4 @@
+import { brandPhotography } from "./detail-topics";
 import { shippingGuides } from "./service-guides";
 
 export type ContentBlock = { heading: string; text: string };
@@ -20,9 +21,9 @@ type Section = {
   checklist?: Checklist;
 };
 
-const highway = { src: "/images/highway.webp", alt: "Illustrative semi-truck traveling on an American highway" };
+
 const dock = { src: "/images/dock.webp", alt: "Illustrative tractor-trailer at a loading dock" };
-const yard = { src: "/images/yard.webp", alt: "Illustrative lineup of tractors and trailers" };
+
 const distribution = { src: "/images/distribution.webp", alt: "Illustrative distribution center loading area" };
 
 const checklist = (heading: string, ...items: string[]): Checklist => ({ heading, items });
@@ -201,13 +202,13 @@ export const sections: Record<string, Section> = {
       block("Keep communication clear", "We work with your team to establish pickup and delivery expectations. Share any changes in shipment timing or requirements so the plan can be reviewed before freight moves."),
     ],
   },
-  services: { title: "Freight services", description: "Explore freight transportation and logistics support, then tell us what you need to move.", image: highway, entries: [...services, ...shippingGuides],
+  services: { title: "Freight services", description: "Explore freight transportation and logistics support, then tell us what you need to move.", image: brandPhotography.highway, entries: [...services, ...shippingGuides],
     blocks: [block("Which service fits?", "Start with freight transportation when you need to move cargo. Choose logistics support when appointment scheduling, facility instructions, and coordination between teams are the main questions.")],
   },
-  industries: { title: "Industries we serve", description: "Plan around the timelines, facility requirements, and cargo details that matter to your business.", image: distribution, entries: industryEntries,
+  industries: { title: "Industries we serve", description: "Plan around the timelines, facility requirements, and cargo details that matter to your business.", image: brandPhotography.dock, entries: industryEntries,
     blocks: [block("Plan around the receiving site", "Each industry has different handoff requirements. Use the guides below to identify who receives the freight, what equipment is available, and which deadlines need to be built into the plan.")],
   },
-  fleet: { title: "Fleet & equipment", description: "See the equipment considerations we discuss when reviewing a shipment.", image: yard, entries: equipment,
+  fleet: { title: "Fleet & equipment", description: "See the equipment considerations we discuss when reviewing a shipment.", image: brandPhotography.yard, entries: equipment,
     checklist: checklist("What determines equipment fit?", "Cargo dimensions and loading orientation", "Available dock, forklift, or unloading equipment", "Site access and appointment constraints"), blocks: [block("Equipment for your shipment", "The images illustrate typical road freight equipment. Equipment availability and suitability are confirmed for each shipment.")],
   },
   "case-studies": { title: "Case studies & planning examples", description: "See how freight planning can work through illustrative shipment scenarios.", image: distribution, entries: projectExamples,

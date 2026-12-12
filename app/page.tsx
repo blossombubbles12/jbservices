@@ -58,8 +58,11 @@ export default function Home() {
             <p>JB Trucking Services helps businesses coordinate freight transportation and logistics. We focus on professional service, clear communication, and a transportation plan that accounts for your cargo, timing, and delivery requirements.</p>
             <Link className="text-link" href="/about">Learn how we work <ArrowUpRight size={18} /></Link>
           </Reveal>
-          <Reveal className="photo about-photo">
-            <Image src="/images/dock.webp" alt="A semi-truck beside a freight loading dock" fill sizes="(max-width: 760px) 100vw, 48vw" />
+          <Reveal>
+            <figure>
+              <div className="photo about-photo"><Image src="/images/jb-team.webp" alt="Illustration of freight personnel in JB-branded uniforms" fill sizes="(max-width: 760px) 100vw, 48vw" /></div>
+              <figcaption className="photo-caption">Illustrative JB workwear and freight coordination.</figcaption>
+            </figure>
           </Reveal>
         </section>
 
@@ -104,14 +107,14 @@ export default function Home() {
             <p>Equipment availability and fit depend on your shipment. Share your cargo dimensions, weight, and loading needs so we can review the requirements together.</p><Link className="text-link" href="/fleet">Explore fleet and equipment <ArrowUpRight size={18} /></Link>
           </Reveal>
           <Reveal className="photo fleet-photo">
-            <Image src="/images/yard.webp" alt="Illustrative lineup of semi-trucks and freight trailers at a transport yard" fill sizes="(max-width: 1240px) 100vw, 1200px" />
+            <Image src="/images/jb-yard.webp" alt="Illustration of JB-branded trucks and trailers at a freight yard" fill sizes="(max-width: 1240px) 100vw, 1200px" />
           </Reveal>
         </section>
 
         <section className="section light" id="industries">
           <div className="shell industries">
             <Reveal><h2>Industries we serve</h2><p className="lead">Freight transportation for the suppliers, work sites, and distribution points your business depends on.</p><Link className="text-link" href="/industries">Explore industries <ArrowUpRight size={18} /></Link><div className="photo industry-photo">
-              <Image src="/images/distribution.webp" alt="Aerial view of a truck at a distribution center" fill sizes="(max-width: 680px) 100vw, 42vw" />
+              <Image src="/images/jb-dock.webp" alt="Illustration of JB-uniformed personnel at a warehouse loading dock" fill sizes="(max-width: 680px) 100vw, 42vw" />
             </div></Reveal>
             <div className="industry-list">
               {industries.map(({ title, description, icon: Icon }) => (
