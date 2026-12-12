@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ContactForm } from "@/components/contact-form";
 import { ContentBlocks, EntryList, InteriorHero, QuoteBand } from "@/components/interior";
 import { AboutNextSteps, FleetScenarios, SectionEditorial, ShippingOptions } from "@/components/section-editorial";
 import { getSection, sections, services } from "@/lib/site-content";
@@ -32,6 +33,18 @@ export default async function SectionPage({ params }: Props) {
   return (
     <main id="main">
       <InteriorHero {...content} path={`/${section}`} />
+      {section === "contact" && (
+        <section className="shell standalone-quote contact-layout">
+          <div>
+            <h2>How can we help?</h2>
+            <p>Use this form for general questions, service inquiries, and shipment follow-ups.</p>
+            <p>For a new shipment, use the freight quote form to provide your route, cargo, and timing.</p>
+            <Link className="text-link" href="/quote">Go to the freight quote form</Link>
+            {contactEmail && <div><a className="text-link" href={`mailto:${contactEmail}`}>{contactEmail}</a></div>}
+          </div>
+          <ContactForm email={contactEmail} />
+        </section>
+      )}
       {content.blocks && <ContentBlocks blocks={content.blocks} accordion={section === "faq"} checklist={content.checklist} />}
       {section === "services" && <EntryList entries={services} section={section} heading={listingHeadings[section]} />}
       <SectionEditorial section={section} />
@@ -39,9 +52,6 @@ export default async function SectionPage({ params }: Props) {
       {section === "services" && <ShippingOptions />}
       {section === "about" && <AboutNextSteps />}
       {section === "fleet" && <FleetScenarios />}
-      {section === "contact" && contactEmail && (
-        <div className="shell interior-content"><h2>Email us</h2><a className="text-link" href={`mailto:${contactEmail}`}>{contactEmail}</a></div>
-      )}
       {section === "case-studies" && <div className="shell interior-content"><Link className="text-link" href="/news">Read our freight guides</Link></div>}
       {!content.draft && <QuoteBand />}
     </main>

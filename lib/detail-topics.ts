@@ -1,6 +1,8 @@
 type BrandPhoto = { src: string; alt: string; caption: string };
 
 export const brandPhotography = {
+  contractorDock: { src: "/images/jb-contractor-dock.webp", alt: "Illustration of a JB-branded trailer at a contractor supply warehouse", caption: "Illustrative contractor supply receiving site." },
+  contractorTeam: { src: "/images/jb-contractor-team.webp", alt: "Illustration of JB-uniformed logistics personnel reviewing a supply shipment", caption: "Illustrative contractor freight documentation and JB workwear." },
   highway: { src: "/images/jb-highway.webp", alt: "Illustration of a JB Trucking Services tractor-trailer on a highway", caption: "Illustrative JB Trucking Services vehicle livery." },
   team: { src: "/images/jb-team.webp", alt: "Illustration of two freight personnel in JB-branded uniforms reviewing paperwork", caption: "Illustrative JB workwear and freight coordination." },
   yard: { src: "/images/jb-yard.webp", alt: "Illustration of JB-branded trucks and trailers at a freight yard", caption: "Illustrative JB-branded transport equipment." },
@@ -18,6 +20,18 @@ type Topic = {
 };
 
 export const detailTopics: Record<string, Topic> = {
+  "military-contractor-services": {
+    photo: brandPhotography.contractorTeam,
+    heading: "Prepare contractor supplies for receiving",
+    scenario: "A facilities contractor needs to deliver boxed maintenance supplies under multiple purchase orders. The receiving team has a booked delivery window and uses a single appointment reference to identify the truck at arrival.",
+    decisions: [
+      { title: "Organize the freight by reference", text: "Match pallets or crates to the purchase orders and make sure the packing list uses the same descriptions and piece counts. Flag any partial order so the receiving team knows what to expect." },
+      { title: "Confirm the delivery handoff", text: "Record the receiving location, appointment, and authorized contact. Confirm who will unload the freight and whether the packaging fits the equipment on site." },
+      { title: "Agree on how to report a change", text: "Identify who can amend the appointment or approve a revised delivery window. When sharing an update, include the original shipment reference and the change to cargo or timing." },
+    ],
+    question: "Can I discuss a recurring contractor shipment?",
+    answer: "Yes. Share the destinations, schedule, typical freight profile, and receiving requirements so the proposed deliveries can be reviewed for coverage and equipment availability.",
+  },
   "freight-transportation": {
     photo: brandPhotography.team,
     heading: "Plan the move from dock to dock",
@@ -166,6 +180,7 @@ export const detailTopics: Record<string, Topic> = {
 };
 
 const detailHeroes: Record<string, BrandPhoto> = {
+  "military-contractor-services": brandPhotography.contractorDock,
   "freight-transportation": brandPhotography.highway,
   "logistics-support": brandPhotography.yard,
   "full-truckload-planning": brandPhotography.highway,

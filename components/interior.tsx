@@ -15,7 +15,11 @@ type HeroProps = {
 
 export function InteriorHero({ title, description, parent, image, path }: HeroProps) {
   return (
-    <div className="interior-hero">
+    <div className={`interior-hero${image ? " interior-hero-photo" : ""}`}>
+      {image && <>
+        <Image className="interior-hero-image" src={image.src} alt="" fill preload sizes="100vw" />
+        <div className="interior-hero-scrim" aria-hidden="true" />
+      </>}
       {path && <BreadcrumbData crumbs={[...(parent ? [{ title: parent.label, href: parent.href }] : []), { title, href: path }]} />}
       <div className="shell">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
@@ -23,13 +27,9 @@ export function InteriorHero({ title, description, parent, image, path }: HeroPr
           {parent && <><Link href={parent.href}>{parent.label}</Link><ChevronRight size={14} aria-hidden="true" /></>}
           <span aria-current="page">{title}</span>
         </nav>
-        <div className={image ? "interior-intro with-image" : "interior-intro"}>
-          <div><h1>{title}</h1><p className="lead">{description}</p></div>
-          {image && (
-            <div className="photo interior-image">
-              <Image src={image.src} alt={image.alt} fill preload sizes="(max-width: 680px) 100vw, 48vw" />
-            </div>
-          )}
+        <div className="interior-intro">
+          <h1>{title}</h1>
+          <p className="lead">{description}</p>
         </div>
       </div>
     </div>

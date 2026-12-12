@@ -5,6 +5,7 @@ import { OrganizationData } from "@/components/structured-data";
 import { pageMetadata } from "@/lib/metadata";
 import { services } from "@/lib/site-content";
 import { HomePlanning, HomeResources } from "@/components/home-resources";
+import { FleetGallery } from "@/components/fleet-gallery";
 import { HeroSlider } from "@/components/hero-slider";
 import { Reveal } from "@/components/reveal";
 import { QuoteForm } from "@/components/quote-form";
@@ -74,12 +75,16 @@ export default function Home() {
             </Reveal>
             <div className="service-grid">
               {services.map(({ slug, title, description }, index) => {
-                const Icon = index === 0 ? Truck : Route;
+                const contractor = slug === "military-contractor-services";
+                const Icon = index === 0 ? Truck : contractor ? ClipboardList : Route;
                 return (
-                <Reveal key={title} className={index === 0 ? "service service-main" : "service service-secondary"}>
-                  <Icon size={34} strokeWidth={1.6} aria-hidden="true" />
-                  <div><h3>{title}</h3><p>{description}</p></div>
-                  <Link className="text-link" href={`/services/${slug}`}>Explore service <ArrowUpRight size={18} /></Link>
+                <Reveal key={title} className={contractor ? "service service-contractor" : index === 0 ? "service service-main" : "service service-secondary"}>
+                  {contractor && <div className="photo contractor-card-photo"><Image src="/images/jb-contractor-dock.webp" alt="Illustration of a JB-branded trailer at a contractor supply warehouse" fill sizes="(max-width: 680px) 100vw, 42vw" /></div>}
+                  <div className="service-card-copy">
+                    <Icon size={34} strokeWidth={1.6} aria-hidden="true" />
+                    <div><h3>{title}</h3><p>{description}</p></div>
+                    <Link className="text-link" href={`/services/${slug}`}>{contractor ? "Explore Military Contractor Services" : "Explore service"} <ArrowUpRight size={18} /></Link>
+                  </div>
                 </Reveal>
               ); })}
             </div>
@@ -106,9 +111,7 @@ export default function Home() {
             <h2>Our fleet</h2>
             <p>Equipment availability and fit depend on your shipment. Share your cargo dimensions, weight, and loading needs so we can review the requirements together.</p><Link className="text-link" href="/fleet">Explore fleet and equipment <ArrowUpRight size={18} /></Link>
           </Reveal>
-          <Reveal className="photo fleet-photo">
-            <Image src="/images/jb-yard.webp" alt="Illustration of JB-branded trucks and trailers at a freight yard" fill sizes="(max-width: 1240px) 100vw, 1200px" />
-          </Reveal>
+          <Reveal><FleetGallery /></Reveal>
         </section>
 
         <section className="section light" id="industries">

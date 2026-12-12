@@ -31,6 +31,7 @@ const checklist = (heading: string, ...items: string[]): Checklist => ({ heading
 const block = (heading: string, text: string): ContentBlock => ({ heading, text });
 
 export const services: Entry[] = [
+
   {
     slug: "freight-transportation",
     title: "Freight transportation",
@@ -59,6 +60,19 @@ export const services: Entry[] = [
     ],
     checklist: checklist("Coordinate both ends of the route", "Shipping and receiving contacts", "Appointment and reference numbers", "Check-in and gate instructions", "Who to update when plans change"),
     service: "logistics-support",
+  },
+  {
+    slug: "military-contractor-services",
+    title: "Military Contractor Services",
+    description: "Commercial freight transportation and delivery coordination for contractors supplying military facilities and support programs.",
+    service: "military-contractor-services",
+    blocks: [
+      block("Freight for contractor operations", "Discuss shipments of ordinary commercial supplies such as packaged maintenance materials, office fixtures, furniture, and facility supplies. Include the commodity, quantity, packed dimensions, total weight, and delivery deadline in your request."),
+      block("Plan the receiving handoff", "Provide the shipping and receiving locations, the authorized receiving contact, and any appointment or delivery documentation that can be shared. Confirm the appropriate receiving entrance, available loading equipment, and the window the site can accept the freight."),
+      block("Align delivery and purchasing records", "Ask the receiving team which purchase order, delivery reference, or packing list should accompany the shipment. If there are several purchase orders in a load, organize the freight and paperwork so each shipment can be identified at receiving."),
+      block("Review the requirements before booking", "Share the route and shipment profile so coverage, equipment, availability, and delivery requirements can be reviewed for your move. For recurring supply deliveries, include the expected frequency and any requirements that change between locations."),
+    ],
+    checklist: checklist("Prepare your contractor freight inquiry", "Commodity, package count, dimensions, and weight", "Pickup location and authorized receiving contact", "Appointment window and shareable delivery reference", "Loading and unloading arrangements"),
   },
 ];
 
@@ -228,14 +242,14 @@ export const sections: Record<string, Section> = {
     block("What counts as a fixed delivery requirement?", "A fixed requirement may be a booked dock appointment, a limited jobsite unloading window, or a deadline tied to production. Provide the exact day and time, including the time zone, and say whether the receiver accepts alternatives."),
     block("How does the quote form work?", "The form creates a draft you can download. When a quote inbox is available, you can also open a prefilled message in your email app."),
   ] },
-  contact: { title: "Contact JB Trucking Services", description: "For freight inquiries, start with your route, timing, and shipment requirements.", blocks: [
+  contact: { title: "Contact JB Trucking Services", description: "Contact JB Trucking Services about freight, logistics, military contractor supply deliveries, or an existing inquiry.", blocks: [
     block("What to share in your inquiry", "Include your company, preferred contact method, and a short description of what you need. If the question is about a shipment, add the pickup and delivery locations and any fixed dates."),
     block("Questions about a recurring route", "Tell us how often freight moves, the typical cargo profile, and any standard appointment windows. Include which details vary so the conversation covers both the usual shipment and common exceptions."),
     block("Following up on an inquiry", "Include the shipment reference or the original route and dates when following up. If the freight, timing, or contact details have changed, identify the specific update so it can be reviewed against the original request."),
-    block("Shipment and service inquiries", "Use the quote form to prepare your shipment details. For questions about coverage, equipment, or timing, include your question under shipment requirements."),
+    block("Shipment and service inquiries", "Use the contact form for general questions. For a shipment-specific review, use the quote form and include any questions about coverage, equipment, or delivery timing with your shipment details."),
   ] },
   "privacy-policy": { title: "Privacy policy", description: "Draft for company review before publication.", draft: true, blocks: [
-    block("Information you enter", "The quote form asks for contact details and information about your shipment. It uses these details in your browser to prepare a draft request."),
+    block("Information you enter", "The contact and quote forms use the contact details and message or shipment information you enter to prepare a draft in your browser."),
     block("What happens to the draft", "You can download the draft to your device. If a quote email address is configured, you can also open the draft in your email app and choose whether to send it."),
     block("Downloaded requests", "A downloaded copy stays on your device until you share or delete it. Review the draft before sending it and include only information needed to discuss your shipment."),
     block("Hosting and email", "This draft describes the current form. The production policy should identify the deployed hosting and email providers and explain their logging, data retention, and contact procedures."),

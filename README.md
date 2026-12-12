@@ -35,7 +35,7 @@ The shared navigation and footer link to the public site sections. Edit `lib/sit
 
 The privacy and terms pages are drafts excluded from indexing and the sitemap. Update them to reflect the approved terms, verified contact details, and actual production data handling before removing their draft flags. `CONTACT_EMAIL` controls the general inquiry address and falls back to `QUOTE_EMAIL`.
 
-Service pages carry the selected service through to the dedicated quote form and its downloadable or email draft.
+Service pages carry the selected service through to the dedicated quote form and its downloadable or email draft. The contact form prepares a downloadable message and offers an email draft when an inquiry inbox is configured.
 
 
 ## Deploy on Vercel
