@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BusinessContact } from "./business-contact";
 import { Brand } from "./header";
 import { faqLink, navigation, policyLinks, quoteLink } from "./navigation";
 
@@ -23,9 +24,10 @@ export function Footer() {
     <footer className="site-footer">
       <div className="shell footer-brand-row">
         <div><Brand /><p>Trucking, freight transportation, and logistics support for businesses.</p></div>
-        {(email || socials.length > 0) && (
-          <div className="footer-contact">{email && <a href={`mailto:${email}`}>{email}</a>}{socials.map(({ label, url }) => <a key={label} href={url}>{label}</a>)}</div>
-        )}
+        <div>
+          <BusinessContact email={email} />
+          {socials.length > 0 && <div className="footer-contact">{socials.map(({ label, url }) => <a key={label} href={url}>{label}</a>)}</div>}
+        </div>
       </div>
       <nav className="shell footer-directory" aria-label="Footer navigation">
         {groups.map(({ label, links }) => (

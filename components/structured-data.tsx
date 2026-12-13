@@ -1,3 +1,4 @@
+import { businessContact } from "@/lib/business-contact";
 import { origin, siteName } from "@/lib/metadata";
 
 const context = "https://schema.org";
@@ -20,6 +21,15 @@ export function OrganizationData() {
     name: siteName,
     url,
     logo: new URL("/icon.svg", origin).href,
+    telephone: businessContact.main.number,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: businessContact.street,
+      addressLocality: businessContact.city,
+      addressRegion: businessContact.state,
+      postalCode: businessContact.postalCode,
+      addressCountry: businessContact.country,
+    },
     ...(sameAs.length ? { sameAs } : {}),
   }} />;
 }

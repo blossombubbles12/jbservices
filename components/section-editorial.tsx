@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { FleetVideos } from "./fleet-videos";
 import { FleetGallery } from "./fleet-gallery";
 import { editorialBySection, shippingGuides } from "@/lib/service-guides";
 import { EntryList } from "./interior";
@@ -64,6 +65,7 @@ export function FleetScenarios() {
         <h2>Fleet gallery</h2>
         <FleetGallery expanded />
       </div>
+      <FleetVideos />
       <h2>Equipment questions by shipment</h2>
       <p className="lead fleet-scenario-intro">Use the scenario that matches your delivery to gather the details that affect truck and trailer fit.</p>
       <div className="fleet-scenarios">

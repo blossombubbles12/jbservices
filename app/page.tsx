@@ -111,7 +111,10 @@ export default function Home() {
             <h2>Our fleet</h2>
             <p>Equipment availability and fit depend on your shipment. Share your cargo dimensions, weight, and loading needs so we can review the requirements together.</p><Link className="text-link" href="/fleet">Explore fleet and equipment <ArrowUpRight size={18} /></Link>
           </Reveal>
-          <Reveal><FleetGallery /></Reveal>
+          <Reveal>
+            <FleetGallery />
+            <Link className="text-link fleet-video-link" href="/fleet#vehicle-videos">Watch vehicle walkarounds <ArrowUpRight size={18} aria-hidden="true" /></Link>
+          </Reveal>
         </section>
 
         <section className="section light" id="industries">

@@ -378,3 +378,23 @@ html:has(.drawer[open]) { overflow: hidden; }
   .service-contractor .contractor-card-photo { min-height: 0; aspect-ratio: 1.6; }
   .service-contractor .service-card-copy { padding: 0 20px 22px; }
 }
+
+.business-contact { display: grid; justify-items: start; gap: 9px; font-style: normal; overflow-wrap: anywhere; }
+.business-address span { display: block; }
+.business-address .direction-label { display: flex; gap: 5px; margin-top: 4px; font-weight: 650; }
+.business-contact a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.contact-layout .business-contact { max-width: 415px; margin-top: 22px; padding: 20px 23px; color: var(--navy); background: var(--steel-light); }
+.footer-brand-row .business-contact a { color: #d7dfe8; }
+.footer-brand-row .footer-contact { margin-top: 12px; }
+.fleet-videos { max-width: 880px; margin-bottom: clamp(40px, 7vw, 90px); }
+.fleet-videos > p { margin-block: 10px 24px; color: var(--muted); }
+.fleet-video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 3vw, 32px); }
+.fleet-video { background: var(--steel-light); }
+.fleet-video video { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: contain; background: var(--navy-deep); }
+.fleet-video figcaption { padding: 16px 20px 20px; }
+.fleet-video figcaption h3 { font-size: clamp(1.18rem, 2.3vw, 1.55rem); }
+.fleet-video figcaption p { margin-top: 5px; }
+.fleet-video-link { margin-top: 16px; }
+@media (max-width: 520px) {
+  .fleet-video-grid { grid-template-columns: minmax(0, 1fr); }
+}

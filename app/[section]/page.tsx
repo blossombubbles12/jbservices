@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BusinessContact } from "@/components/business-contact";
 import { ContactForm } from "@/components/contact-form";
 import { ContentBlocks, EntryList, InteriorHero, QuoteBand } from "@/components/interior";
 import { AboutNextSteps, FleetScenarios, SectionEditorial, ShippingOptions } from "@/components/section-editorial";
@@ -40,7 +41,7 @@ export default async function SectionPage({ params }: Props) {
             <p>Use this form for general questions, service inquiries, and shipment follow-ups.</p>
             <p>For a new shipment, use the freight quote form to provide your route, cargo, and timing.</p>
             <Link className="text-link" href="/quote">Go to the freight quote form</Link>
-            {contactEmail && <div><a className="text-link" href={`mailto:${contactEmail}`}>{contactEmail}</a></div>}
+            <BusinessContact email={contactEmail} />
           </div>
           <ContactForm email={contactEmail} />
         </section>
