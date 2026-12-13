@@ -5,6 +5,7 @@ import { OrganizationData } from "@/components/structured-data";
 import { pageMetadata } from "@/lib/metadata";
 import { services } from "@/lib/site-content";
 import { HomePlanning, HomeResources } from "@/components/home-resources";
+import { FleetVideos } from "@/components/fleet-videos";
 import { FleetGallery } from "@/components/fleet-gallery";
 import { HeroSlider } from "@/components/hero-slider";
 import { Reveal } from "@/components/reveal";
@@ -113,8 +114,8 @@ export default function Home() {
           </Reveal>
           <Reveal>
             <FleetGallery />
-            <Link className="text-link fleet-video-link" href="/fleet#vehicle-videos">Watch vehicle walkarounds <ArrowUpRight size={18} aria-hidden="true" /></Link>
           </Reveal>
+          <FleetVideos />
         </section>
 
         <section className="section light" id="industries">

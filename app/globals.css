@@ -386,15 +386,22 @@ html:has(.drawer[open]) { overflow: hidden; }
 .contact-layout .business-contact { max-width: 415px; margin-top: 22px; padding: 20px 23px; color: var(--navy); background: var(--steel-light); }
 .footer-brand-row .business-contact a { color: #d7dfe8; }
 .footer-brand-row .footer-contact { margin-top: 12px; }
-.fleet-videos { max-width: 880px; margin-bottom: clamp(40px, 7vw, 90px); }
+.fleet-videos { margin-bottom: clamp(40px, 7vw, 90px); }
+#fleet .fleet-videos { margin-top: clamp(38px, 6vw, 72px); margin-bottom: 0; }
+.fleet-videos h2 { font-size: clamp(1.9rem, 3.6vw, 3.25rem); }
 .fleet-videos > p { margin-block: 10px 24px; color: var(--muted); }
-.fleet-video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 3vw, 32px); }
+.fleet-video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 32px); }
 .fleet-video { background: var(--steel-light); }
 .fleet-video video { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: contain; background: var(--navy-deep); }
 .fleet-video figcaption { padding: 16px 20px 20px; }
 .fleet-video figcaption h3 { font-size: clamp(1.18rem, 2.3vw, 1.55rem); }
 .fleet-video figcaption p { margin-top: 5px; }
-.fleet-video-link { margin-top: 16px; }
+@media (max-width: 820px) {
+  .fleet-video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 520px) {
-  .fleet-video-grid { grid-template-columns: minmax(0, 1fr); }
+  .fleet-video-grid { gap: 18px 12px; }
+  .fleet-video figcaption { padding: 10px 12px 14px; }
+  .fleet-video figcaption h3 { font-size: 1.05rem; }
+  .fleet-video figcaption p { font-size: .875rem; }
 }
