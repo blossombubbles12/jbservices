@@ -405,3 +405,14 @@ html:has(.drawer[open]) { overflow: hidden; }
   .fleet-video figcaption h3 { font-size: 1.05rem; }
   .fleet-video figcaption p { font-size: .875rem; }
 }
+
+.testimonials { background: var(--steel-light); padding-block: clamp(42px, 7vw, 96px); }
+.testimonials h2 { margin-bottom: 26px; }
+.testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr)); gap: 16px; }
+.testimonial-card { display: grid; align-content: start; gap: 16px; height: 100%; padding: clamp(18px, 3vw, 32px); background: white; }
+.testimonial-stars { display: flex; gap: 4px; color: #885500; }
+.testimonial-card figcaption { font-weight: 700; color: var(--navy); }
+.testimonial-card a { text-decoration: underline; text-underline-offset: 3px; }
+.testimonials-more { margin-top: 20px; }
+.testimonials-more summary { width: fit-content; padding-block: 10px; cursor: pointer; font-weight: 700; }
+.testimonials-more .testimonial-grid { margin-top: 12px; }

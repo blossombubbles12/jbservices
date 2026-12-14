@@ -5,6 +5,8 @@ import "./globals.css";
 
 import { Header } from "@/components/header";
 import { navigation, faqLink } from "@/components/navigation";
+import { Testimonials } from "@/components/testimonials";
+import { testimonials } from "@/lib/testimonials";
 import { Footer } from "@/components/footer";
 import { indexableEnvironment, origin, siteName } from "@/lib/metadata";
 
@@ -17,7 +19,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body><a className="skip" href="#main">Skip to content</a><Header items={[...navigation, { ...faqLink, label: "FAQ" }]} />{children}<Footer /></body>
+      <body><a className="skip" href="#main">Skip to content</a><Header items={[...navigation, { ...faqLink, label: "FAQ" }]} />{children}<Testimonials reviews={testimonials} /><Footer /></body>
     </html>
   );
 }
