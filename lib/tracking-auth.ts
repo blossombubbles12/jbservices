@@ -21,7 +21,7 @@ export async function currentStaff() {
   if (!token || !trackingConfigured()) return null;
   const result = await trackingDatabase()
     .query(
-      "SELECT username, role FROM tracking_staff_sessions JOIN tracking_staff_users USING(username) WHERE enabled AND token_hash = $1 AND expires_at > now()",
+      "SELECT username, role, display_name,phone,email,pending_email,home_view,page_size,password_changed FROM tracking_staff_sessions JOIN tracking_staff_users USING(username) WHERE enabled AND token_hash = $1 AND expires_at > now()",
       [tokenHash(token)],
     )
     .catch(() => null);
@@ -67,10 +67,11 @@ export async function signInStaff(username: string, password: string) {
   await db.query(
     "DELETE FROM tracking_staff_sessions WHERE expires_at <= now()",
   );
-  await db.query(
-    "INSERT INTO tracking_staff_sessions (token_hash, username, expires_at) VALUES ($1, $2, now() + $3 * interval '1 second')",
-    [tokenHash(token), name, sessionSeconds],
+  const inserted = await db.query(
+    "INSERT INTO tracking_staff_sessions (token_hash, username, expires_at) SELECT $1,username,now()+$3*interval '1 second' FROM tracking_staff_users WHERE username=$2 AND enabled AND password_hash=$4 FOR UPDATE",
+    [tokenHash(token), name, sessionSeconds, account.password_hash],
   );
+  if (!inserted.rowCount) return false;
   (await cookies()).set(cookieName, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",

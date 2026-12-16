@@ -1,3 +1,8 @@
+import { Profile, Settings, NoticeBar, Recovery } from "./account";
+import { UserRound, Settings2 } from "lucide-react";
+import { Tools, DocumentView } from "./documents";
+import { Booking } from "./booking";
+import { Manifest } from "./manifest";
 import {
   LayoutDashboard,
   Package,
@@ -22,7 +27,7 @@ import {
   trackingStatuses,
   normalizeCode,
 } from "@/lib/tracking";
-import { login, logout, create, update, team } from "./actions";
+import { login, logout, update, team } from "./actions";
 import { Save, CopyLink, Sidebar } from "./controls";
 import "./admin.css";
 export const metadata = {
@@ -69,12 +74,15 @@ export default async function Admin({
   );
   const user = await currentStaff();
   const demo = process.env.JB_DEMO === "1";
+  if (["reset", "verify", "forgot"].includes(p.account))
+    return <Recovery mode={p.account} notice={p.notice} brand={brand} />;
   if (!user)
     return (
       <main id="main" className="ops signin">
         <form className="panel stack" action={login}>
           {brand}
           <h1>Staff sign in</h1>
+          <NoticeBar notice={p.notice} />
           <p>
             {demo
               ? "Local demo · Sample shipments"
@@ -103,6 +111,7 @@ export default async function Admin({
               Sign in <ArrowRight />
             </Save>
           )}
+          <a href="?account=forgot">Forgot password?</a>
           {p.error && (
             <p role="alert">
               Sign-in failed. Check your details or try again later.
@@ -118,13 +127,19 @@ export default async function Admin({
     ["shipments", "Shipments", Package],
     ["activity", "Tracking history", History],
     ...(owner ? [["team", "Team & access", Users] as const] : []),
+    ["profile", "My profile", UserRound],
+    ["settings", "Settings", Settings2],
   ] as const;
   const code = normalizeCode(p.code || "");
+  if (code && (p.document === "packing" || p.document === "invoice"))
+    return <DocumentView code={code} invoice={p.document === "invoice"} />;
   const view = code
     ? "shipments"
-    : nav.find(([k]) => k === p.view)?.[0] || "overview";
+    : nav.find(([k]) => k === (p.view || user.home_view))?.[0] || "overview";
   const title = code
-    ? "Shipment details"
+    ? p.edit && write
+      ? "Edit shipment"
+      : "Shipment details"
     : p.new && write
       ? "New shipment"
       : nav.find(([k]) => k === view)?.[1];
@@ -148,9 +163,11 @@ export default async function Admin({
             Customer tracking <ArrowUpRight />
           </a>
           <div className="who">
-            <b>{user.username.slice(0, 2).toUpperCase()}</b>
+            <b>
+              {(user.display_name || user.username).slice(0, 2).toUpperCase()}
+            </b>
             <div>
-              {user.username}
+              {user.display_name || user.username}
               <p>{user.role}</p>
             </div>
             <form action={logout}>
@@ -183,12 +200,15 @@ export default async function Admin({
         <div className="content">
           <div className="row">
             <h1>{title}</h1>
-            {write && !p.new && !code && view !== "team" && (
-              <a className="primaryBtn" href="/admin?view=shipments&new=1">
-                <Plus />
-                New shipment
-              </a>
-            )}
+            {write &&
+              !p.new &&
+              !code &&
+              ["overview", "activity", "shipments"].includes(view) && (
+                <a className="primaryBtn" href="/admin?view=shipments&new=1">
+                  <Plus />
+                  New shipment
+                </a>
+              )}
           </div>
           {p.error && (
             <p role="alert">
@@ -197,11 +217,16 @@ export default async function Admin({
                 : "Could not save. Check the details and try again."}
             </p>
           )}
+          <NoticeBar notice={p.notice} />
           {p.saved && <p role="status">Changes saved</p>}
           {code ? (
             <Details code={code} write={write} edit={!!p.edit} />
           ) : p.new && write ? (
             <Booking />
+          ) : view === "profile" ? (
+            <Profile user={user} />
+          ) : view === "settings" ? (
+            <Settings user={user} />
           ) : view === "team" && owner ? (
             <Team />
           ) : view === "activity" ? (
@@ -209,7 +234,11 @@ export default async function Admin({
           ) : (
             <>
               {view === "overview" && <Metrics />}
-              <Shipments p={p} overview={view === "overview"} />
+              <Shipments
+                size={user.page_size}
+                p={p}
+                overview={view === "overview"}
+              />
             </>
           )}
         </div>
@@ -328,13 +357,21 @@ function Pages({ p, more }: { p: Params; more: boolean }) {
 }
 const pageNum = (p: Params) =>
   Math.max(1, Math.min(100000, parseInt(p.page) || 1));
-async function Shipments({ p, overview }: { p: Params; overview: boolean }) {
-  const limit = overview ? 6 : 15;
+async function Shipments({
+  p,
+  overview,
+  size,
+}: {
+  p: Params;
+  overview: boolean;
+  size: number;
+}) {
+  const limit = overview ? 6 : size;
   const rows = (
     await trackingDatabase().query(
       `SELECT s.*,estimated_delivery::text eta,status ` +
         base +
-        ` WHERE strpos(lower(concat_ws(' ',code,customer,origin_city,destination_city)),lower($1))>0 AND ($2='' OR status=$2 OR ($2='active' AND status NOT IN ('Booked','Delivered','Exception'))) ORDER BY s.created_at DESC,code LIMIT $3 OFFSET $4`,
+        ` WHERE strpos(lower(concat_ws(' ',code,customer,origin_city,destination_city,consignment#>>'{details,senderName}',consignment#>>'{details,receiverName}',consignment#>>'{details,reference}',consignment#>>'{details,waybill}',consignment#>>'{details,senderCompany}',consignment#>>'{details,receiverCompany}')),lower($1))>0 AND ($2='' OR status=$2 OR ($2='active' AND status NOT IN ('Booked','Delivered','Exception'))) ORDER BY s.created_at DESC,code LIMIT $3 OFFSET $4`,
       [
         overview ? "" : p.q || "",
         overview ? "" : p.status || "",
@@ -396,7 +433,15 @@ async function Shipments({ p, overview }: { p: Params; overview: boolean }) {
                     {r.code.slice(0, 11)}…
                   </a>
                 </td>
-                <td>{r.customer || "—"}</td>
+                <td>
+                  {r.customer || r.consignment?.details.senderName || "—"}
+                  {r.consignment && (
+                    <p>
+                      {r.consignment.details.type} ·{" "}
+                      {r.consignment.details.mode}
+                    </p>
+                  )}
+                </td>
                 <td>
                   {r.origin_city} <ArrowRight /> {r.destination_city}
                 </td>
@@ -424,48 +469,6 @@ async function Shipments({ p, overview }: { p: Params; overview: boolean }) {
   );
 }
 
-function Booking({ r = {} }: { r?: Record<string, string> }) {
-  return (
-    <form action={create} className="panel stack narrow">
-      <h2>Booking details</h2>
-      <input type="hidden" name="code" value={r.code || ""} />
-      <label>
-        Customer · staff only
-        <input name="customer" maxLength={120} defaultValue={r.customer} />
-      </label>
-      <label>
-        Origin city
-        <input
-          name="origin"
-          required
-          maxLength={100}
-          defaultValue={r.origin_city}
-        />
-      </label>
-      <label>
-        Destination city
-        <input
-          name="destination"
-          required
-          maxLength={100}
-          defaultValue={r.destination_city}
-        />
-      </label>
-      <label>
-        Estimated delivery
-        <input type="date" name="eta" defaultValue={r.eta} />
-      </label>
-      <p>
-        Customers can see the route and delivery date. Changes leave past
-        tracking events intact.
-      </p>
-      <div className="row">
-        <a href={r.code ? "?code=" + r.code : "?view=shipments"}>Cancel</a>
-        <Save>{r.code ? "Save changes" : "Create shipment"}</Save>
-      </div>
-    </form>
-  );
-}
 async function Details({
   code,
   write,
@@ -482,7 +485,14 @@ async function Details({
     )
   ).rows[0];
   if (!r) return <p>Shipment not found.</p>;
-  if (edit && write) return <Booking r={r} />;
+  const base = {
+    origin: r.origin_city,
+    destination: r.destination_city,
+    customer: r.customer,
+    eta: r.eta || "",
+  };
+  if (edit && write)
+    return <Booking code={code} initial={base} record={r.consignment} />;
   return (
     <>
       <div className="panel stack">
@@ -504,6 +514,16 @@ async function Details({
           </a>
         </div>
       </div>
+      {r.consignment && (
+        <Tools
+          code={code}
+          record={r.consignment}
+          origin={r.origin_city}
+          destination={r.destination_city}
+          write={write}
+        />
+      )}
+      <Manifest record={r.consignment} base={base} />
       <div className="charts">
         <Activity code={code} />
         {write && (

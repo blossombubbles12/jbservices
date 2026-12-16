@@ -4,12 +4,19 @@ import { readFileSync } from "node:fs";
 import { randomBytes, scryptSync } from "node:crypto";
 import { spawn } from "node:child_process";
 const db = await PGlite.create();
-for (const file of ["tracking", "tracking-auth", "admin"])
+for (const file of [
+  "tracking",
+  "tracking-auth",
+  "admin",
+  "consignments",
+  "documents",
+  "accounts",
+])
   await db.exec(readFileSync("db/" + file + ".sql", "utf8"));
 const password = randomBytes(9).toString("base64url"),
   salt = randomBytes(16).toString("hex");
 await db.query(
-  "INSERT INTO tracking_staff_users VALUES ('demo',$1,$2,'owner',true)",
+  "INSERT INTO tracking_staff_users(username,password_salt,password_hash,role,enabled) VALUES ('demo',$1,$2,'owner',true)",
   [salt, scryptSync(password, salt, 64).toString("hex")],
 );
 await db.exec(`INSERT INTO tracking_shipments(code,customer,origin_city,destination_city,created_at,estimated_delivery)
