@@ -1,3 +1,4 @@
+import { PublicOnly } from "@/components/public-only";
 import type { Metadata } from "next";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/outfit";
@@ -16,10 +17,24 @@ export const metadata: Metadata = {
   robots: { index: indexableEnvironment, follow: true },
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body><a className="skip" href="#main">Skip to content</a><Header items={[...headerNavigation, { ...faqLink, label: "FAQ" }]} />{children}<Testimonials reviews={testimonials} /><Footer /></body>
+    <html lang="en" data-scroll-behavior="smooth">
+      <body>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <PublicOnly>
+          <Header items={[...headerNavigation, { ...faqLink, label: "FAQ" }]} />
+        </PublicOnly>
+        {children}
+        <PublicOnly>
+          <Testimonials reviews={testimonials} />
+          <Footer />
+        </PublicOnly>
+      </body>
     </html>
   );
 }

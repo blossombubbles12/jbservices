@@ -16,30 +16,57 @@ async function sessionToken() {
   return token && /^[a-f0-9]{64}$/.test(token) ? token : null;
 }
 
-export async function staffSignedIn() {
+export async function currentStaff() {
   const token = await sessionToken();
-  if (!token || !trackingConfigured()) return false;
-  const result = await trackingDatabase().query(
-    "SELECT 1 FROM tracking_staff_sessions WHERE token_hash = $1 AND expires_at > now()",
-    [tokenHash(token)],
-  ).catch(() => null);
-  return result?.rowCount === 1;
+  if (!token || !trackingConfigured()) return null;
+  const result = await trackingDatabase()
+    .query(
+      "SELECT username, role FROM tracking_staff_sessions JOIN tracking_staff_users USING(username) WHERE enabled AND token_hash = $1 AND expires_at > now()",
+      [tokenHash(token)],
+    )
+    .catch(() => null);
+  return result?.rows[0] ?? null;
 }
 
 export async function signInStaff(username: string, password: string) {
   const name = username.trim().toLowerCase();
-  if (!trackingConfigured() || !/^[a-z0-9._-]{1,64}$/.test(name) || !password || password.length > 256) return false;
+  if (
+    !trackingConfigured() ||
+    !/^[a-z0-9._-]{1,64}$/.test(name) ||
+    !password ||
+    password.length > 256
+  )
+    return false;
   const db = trackingDatabase();
-  const result = await db.query<{ password_salt: string; password_hash: string }>(
-    "SELECT password_salt, password_hash FROM tracking_staff_users WHERE username = $1",
+  const attempt = await db.query(
+    `INSERT INTO tracking_attempts SELECT username,1,now() FROM tracking_staff_users WHERE username=$1 ON CONFLICT(username) DO UPDATE SET attempts=CASE WHEN tracking_attempts.started < now()-interval '10 minutes' THEN 1 ELSE tracking_attempts.attempts+1 END, started=CASE WHEN tracking_attempts.started < now()-interval '10 minutes' THEN now() ELSE tracking_attempts.started END RETURNING attempts`,
+    [name],
+  );
+  if (attempt.rows[0]?.attempts > 10) return false;
+  const result = await db.query<{
+    password_salt: string;
+    password_hash: string;
+  }>(
+    "SELECT password_salt, password_hash FROM tracking_staff_users WHERE enabled AND username = $1",
     [name],
   );
   const account = result.rows[0];
-  const actual = (await derive(password, account?.password_salt ?? "jb-tracking-invalid-account", 64)) as Buffer;
-  if (!account || !timingSafeEqual(actual, Buffer.from(account.password_hash, "hex"))) return false;
+  const actual = (await derive(
+    password,
+    account?.password_salt ?? "jb-tracking-invalid-account",
+    64,
+  )) as Buffer;
+  if (
+    !account ||
+    !timingSafeEqual(actual, Buffer.from(account.password_hash, "hex"))
+  )
+    return false;
 
+  await db.query("DELETE FROM tracking_attempts WHERE username=$1", [name]);
   const token = randomBytes(32).toString("hex");
-  await db.query("DELETE FROM tracking_staff_sessions WHERE expires_at <= now()");
+  await db.query(
+    "DELETE FROM tracking_staff_sessions WHERE expires_at <= now()",
+  );
   await db.query(
     "INSERT INTO tracking_staff_sessions (token_hash, username, expires_at) VALUES ($1, $2, now() + $3 * interval '1 second')",
     [tokenHash(token), name, sessionSeconds],
@@ -48,7 +75,7 @@ export async function signInStaff(username: string, password: string) {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "strict",
-    path: "/staff/tracking",
+    path: "/",
     maxAge: sessionSeconds,
   });
   return true;
@@ -57,7 +84,11 @@ export async function signInStaff(username: string, password: string) {
 export async function signOutStaff() {
   const token = await sessionToken();
   if (token && trackingConfigured()) {
-    await trackingDatabase().query("DELETE FROM tracking_staff_sessions WHERE token_hash = $1", [tokenHash(token)]).catch(() => {});
+    await trackingDatabase()
+      .query("DELETE FROM tracking_staff_sessions WHERE token_hash = $1", [
+        tokenHash(token),
+      ])
+      .catch(() => {});
   }
-  (await cookies()).set(cookieName, "", { path: "/staff/tracking", maxAge: 0 });
+  (await cookies()).set(cookieName, "", { path: "/", maxAge: 0 });
 }

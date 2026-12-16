@@ -47,11 +47,15 @@ Service pages carry the selected service through to the dedicated quote form and
 
 The production sitemap includes public content pages and excludes draft legal pages. Preview pages use `noindex` and do not advertise a sitemap. A local build without an origin also uses `noindex`. For a representative SEO test build, set `SITE_URL` to a test origin before running `npm run build`.
 
-## Shipment tracking setup
 
-1. Provision a PostgreSQL database and run `db/tracking.sql` and `db/tracking-auth.sql` once against it.
-2. Add `DATABASE_URL` to the deployment environment. Staff sign in with a username and password provisioned in Neon. Use a pooled database connection string where available.
-3. Sign in at `/staff/tracking` with your staff account. Enter the origin and destination cities and countries, create the shipment, and share its JB tracking link with the customer.
-4. Post new milestones through the same dashboard. A customer can look up the number at `/track`. Only enter locations and notes that may be shared with the holder of the tracking number. The dashboard displays the 50 most recent bookings, and staff can update an older shipment by entering its tracking number.
+## Admin dashboard
 
-Tracking reflects milestones posted by staff. Status timestamps are shown in UTC. For local development, use the same variables in `.env.local` and run the schema on your development database.
+Run `npm run demo` and open http://127.0.0.1:3100/admin. The terminal prints a temporary demo login. This uses fictional records in memory on loopback port 55439. Data resets on exit. Keep it local. Stop any other Next development instance for this checkout first. With Chrome installed, `npm run demo -- --check` runs a browser smoke test on a fresh demo.
+
+### Production setup
+
+1. On a new PostgreSQL database run `db/tracking.sql`, `db/tracking-auth.sql`, then `db/admin.sql`. On an existing tracking database apply only `db/admin.sql` before deploying. Existing users become dispatchers.
+2. Set DATABASE_URL. To promote a verified existing account run `UPDATE tracking_staff_users SET role='owner' WHERE username='your_username';` in PostgreSQL. For a new owner use `node --env-file=.env.local db/owner.mjs your_username` from a private terminal and store the generated password securely.
+3. Use HTTPS. Sign in at /admin. The previous /staff/tracking address redirects there. Sessions expire after eight hours. After ten failed sign-ins in ten minutes an account must wait for the window to expire.
+4. Owners can add team members, change roles and disable accounts. Access changes revoke existing sessions. Admins and dispatchers both manage shipments and milestones. Viewers have read-only access. Only owners manage team accounts.
+5. Create a shipment and copy its tracking link. Customer names and staff usernames stay internal. Routes, estimated delivery and the last 100 manual milestones including notes and locations are visible to anyone with the tracking code at /track. Dates use UTC.
