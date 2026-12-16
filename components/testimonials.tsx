@@ -22,7 +22,6 @@ function ReviewList({ reviews }: { reviews: readonly Testimonial[] }) {
 }
 
 export function Testimonials({ reviews }: { reviews: readonly Testimonial[] }) {
-  if (!reviews.length) return null;
   const featured = reviews.slice(0, 3);
   const remaining = reviews.slice(3);
 
@@ -30,7 +29,12 @@ export function Testimonials({ reviews }: { reviews: readonly Testimonial[] }) {
     <section className="testimonials" aria-labelledby="testimonials-heading">
       <div className="shell">
         <h2 id="testimonials-heading">Customer Reviews</h2>
-        <ReviewList reviews={featured} />
+        {featured.length > 0 ? <ReviewList reviews={featured} /> : (
+          <div className="testimonial-card">
+            <p>Have you worked with JB Trucking Services? Tell us about your experience.</p>
+            <a className="text-link" href="mailto:contactus@jbtruckingservices.com?subject=Customer%20feedback">Share your feedback</a>
+          </div>
+        )}
         {remaining.length > 0 && (
           <details className="testimonials-more">
             <summary>Show {remaining.length} more {remaining.length === 1 ? "review" : "reviews"}</summary>
