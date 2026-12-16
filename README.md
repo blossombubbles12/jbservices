@@ -49,9 +49,9 @@ The production sitemap includes public content pages and excludes draft legal pa
 
 ## Shipment tracking setup
 
-1. Provision a PostgreSQL database and run the schema in `db/tracking.sql` once against it.
-2. Add `DATABASE_URL` and a randomly generated `TRACKING_STAFF_PASSWORD` of at least 24 characters to the deployment environment. Use a pooled database connection string where available. Keep staff access private.
-3. Sign in at `/staff/tracking`. Enter the origin and destination cities and countries, create the shipment, and share its JB tracking link with the customer.
+1. Provision a PostgreSQL database and run `db/tracking.sql` and `db/tracking-auth.sql` once against it.
+2. Add `DATABASE_URL` to the deployment environment. Staff sign in with a username and password provisioned in Neon. Use a pooled database connection string where available.
+3. Sign in at `/staff/tracking` with your staff account. Enter the origin and destination cities and countries, create the shipment, and share its JB tracking link with the customer.
 4. Post new milestones through the same dashboard. A customer can look up the number at `/track`. Only enter locations and notes that may be shared with the holder of the tracking number. The dashboard displays the 50 most recent bookings, and staff can update an older shipment by entering its tracking number.
 
 Tracking reflects milestones posted by staff. Status timestamps are shown in UTC. For local development, use the same variables in `.env.local` and run the schema on your development database.

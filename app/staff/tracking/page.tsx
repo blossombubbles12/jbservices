@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { InteriorHero } from "@/components/interior";
 import { normalizeCode, recentShipments, trackingConfigured, trackingStatuses } from "@/lib/tracking";
-import { staffConfigured, staffSignedIn } from "@/lib/tracking-auth";
+import { staffSignedIn } from "@/lib/tracking-auth";
 import { create, login, logout, update } from "./actions";
 
 export const metadata = { title: "Staff Shipment Dashboard", robots: { index: false, follow: false } };
 
 const errors: Record<string, string> = {
-  login: "That password could not be verified.",
+  login: "That username or password could not be verified.",
   invalid: "Check the required fields and try again.",
   save: "The change could not be saved. Try again.",
   missing: "No shipment matches that tracking number.",
@@ -16,7 +16,7 @@ const errors: Record<string, string> = {
 export default async function StaffTracking({ searchParams }: { searchParams: Promise<{ error?: string; created?: string; updated?: string; shipment?: string }> }) {
   const { error, created, updated, shipment } = await searchParams;
   const signedIn = await staffSignedIn();
-  const ready = trackingConfigured() && staffConfigured();
+  const ready = trackingConfigured();
   const recent = ready && signedIn ? await recentShipments().catch(() => null) : [];
   const createdCode = signedIn && typeof created === "string" ? normalizeCode(created) : null;
   const selected = typeof shipment === "string" ? normalizeCode(shipment) : createdCode;
@@ -29,7 +29,8 @@ export default async function StaffTracking({ searchParams }: { searchParams: Pr
           <form className="tracking-panel tracking-form" action={login}>
             <h2>Staff sign-in</h2>
             {error === "login" && <p role="alert">{errors.login}</p>}
-            <label>Staff password<input name="password" type="password" required autoComplete="current-password" maxLength={256} /></label>
+            <label>Username<input name="username" required autoComplete="username" maxLength={64} /></label>
+            <label>Password<input name="password" type="password" required autoComplete="current-password" maxLength={256} /></label>
             <button className="button primary" type="submit">Sign in</button>
           </form>
         ) : (

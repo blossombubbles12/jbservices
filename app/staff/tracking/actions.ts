@@ -9,7 +9,8 @@ const text = (form: FormData, name: string) => String(form.get(name) ?? "").trim
 
 export async function login(form: FormData) {
   const password = String(form.get("password") ?? "");
-  redirect(await signInStaff(password) ? dashboard : `${dashboard}?error=login`);
+  const signedIn = await signInStaff(text(form, "username"), password).catch(() => false);
+  redirect(signedIn ? dashboard : `${dashboard}?error=login`);
 }
 
 export async function logout() {

@@ -1,41 +1,50 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
+import { promisify } from "node:util";
 import { cookies } from "next/headers";
+import { trackingDatabase, trackingConfigured } from "@/lib/tracking";
 
 const cookieName = "jb_tracking_staff";
 const sessionSeconds = 8 * 60 * 60;
+const derive = promisify(scrypt);
 
-function password() {
-  const secret = process.env.TRACKING_STAFF_PASSWORD;
-  return secret && secret.length >= 24 ? secret : undefined;
+function tokenHash(token: string) {
+  return createHash("sha256").update(token).digest("hex");
 }
 
-function equal(left: string, right: string) {
-  const a = Buffer.from(left);
-  const b = Buffer.from(right);
-  return a.length === b.length && timingSafeEqual(a, b);
-}
-
-function signature(expiry: string, secret: string) {
-  return createHmac("sha256", secret).update(`jb-tracking-staff:${expiry}`).digest("hex");
-}
-
-export function staffConfigured() {
-  return Boolean(password());
+async function sessionToken() {
+  const token = (await cookies()).get(cookieName)?.value;
+  return token && /^[a-f0-9]{64}$/.test(token) ? token : null;
 }
 
 export async function staffSignedIn() {
-  const secret = password();
-  const session = (await cookies()).get(cookieName)?.value;
-  if (!secret || !session) return false;
-  const [expiry, mac] = session.split(".");
-  return Boolean(mac && /^\d+$/.test(expiry) && Number(expiry) > Date.now() && equal(mac, signature(expiry, secret)));
+  const token = await sessionToken();
+  if (!token || !trackingConfigured()) return false;
+  const result = await trackingDatabase().query(
+    "SELECT 1 FROM tracking_staff_sessions WHERE token_hash = $1 AND expires_at > now()",
+    [tokenHash(token)],
+  ).catch(() => null);
+  return result?.rowCount === 1;
 }
 
-export async function signInStaff(candidate: string) {
-  const secret = password();
-  if (!secret || !equal(candidate, secret)) return false;
-  const expiry = String(Date.now() + sessionSeconds * 1000);
-  (await cookies()).set(cookieName, `${expiry}.${signature(expiry, secret)}`, {
+export async function signInStaff(username: string, password: string) {
+  const name = username.trim().toLowerCase();
+  if (!trackingConfigured() || !/^[a-z0-9._-]{1,64}$/.test(name) || !password || password.length > 256) return false;
+  const db = trackingDatabase();
+  const result = await db.query<{ password_salt: string; password_hash: string }>(
+    "SELECT password_salt, password_hash FROM tracking_staff_users WHERE username = $1",
+    [name],
+  );
+  const account = result.rows[0];
+  const actual = (await derive(password, account?.password_salt ?? "jb-tracking-invalid-account", 64)) as Buffer;
+  if (!account || !timingSafeEqual(actual, Buffer.from(account.password_hash, "hex"))) return false;
+
+  const token = randomBytes(32).toString("hex");
+  await db.query("DELETE FROM tracking_staff_sessions WHERE expires_at <= now()");
+  await db.query(
+    "INSERT INTO tracking_staff_sessions (token_hash, username, expires_at) VALUES ($1, $2, now() + $3 * interval '1 second')",
+    [tokenHash(token), name, sessionSeconds],
+  );
+  (await cookies()).set(cookieName, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "strict",
@@ -46,5 +55,9 @@ export async function signInStaff(candidate: string) {
 }
 
 export async function signOutStaff() {
+  const token = await sessionToken();
+  if (token && trackingConfigured()) {
+    await trackingDatabase().query("DELETE FROM tracking_staff_sessions WHERE token_hash = $1", [tokenHash(token)]).catch(() => {});
+  }
   (await cookies()).set(cookieName, "", { path: "/staff/tracking", maxAge: 0 });
 }

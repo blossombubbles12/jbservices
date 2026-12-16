@@ -13,7 +13,7 @@ export function trackingConfigured() {
   return Boolean(process.env.DATABASE_URL?.trim());
 }
 
-function database() {
+export function trackingDatabase() {
   if (!trackingConfigured()) throw new Error("Shipment database is not configured.");
   return pool ??= new Pool({ connectionString: process.env.DATABASE_URL, max: 3, connectionTimeoutMillis: 5000 });
 }
@@ -25,7 +25,7 @@ export function normalizeCode(value: string) {
 
 export async function createShipment(origin: string, destination: string, eta: string | null) {
   const code = `JB-${randomBytes(12).toString("hex").toUpperCase()}`;
-  await database().query(
+  await trackingDatabase().query(
     `WITH shipment AS (
        INSERT INTO tracking_shipments (code, origin_city, destination_city, estimated_delivery)
        VALUES ($1, $2, $3, $4) RETURNING code
@@ -38,7 +38,7 @@ export async function createShipment(origin: string, destination: string, eta: s
 }
 
 export async function addTrackingEvent(code: string, status: TrackingStatus, location: string | null, note: string | null) {
-  const result = await database().query(
+  const result = await trackingDatabase().query(
     `INSERT INTO tracking_events (shipment_code, status, location, note)
      SELECT code, $2, $3, $4 FROM tracking_shipments WHERE code = $1`,
     [code, status, location, note],
@@ -47,7 +47,7 @@ export async function addTrackingEvent(code: string, status: TrackingStatus, loc
 }
 
 export async function findShipment(code: string) {
-  const result = await database().query<Shipment & { events: Array<Omit<TrackingEvent, "created_at"> & { created_at: string }> }>(
+  const result = await trackingDatabase().query<Shipment & { events: Array<Omit<TrackingEvent, "created_at"> & { created_at: string }> }>(
     `SELECT s.code, s.origin_city, s.destination_city, to_char(s.estimated_delivery, 'YYYY-MM-DD') AS estimated_delivery,
        COALESCE((SELECT json_agg(row_to_json(event) ORDER BY event.id DESC)
          FROM (SELECT id, status, location, note, created_at FROM tracking_events
@@ -59,7 +59,7 @@ export async function findShipment(code: string) {
 }
 
 export async function recentShipments() {
-  const result = await database().query<Shipment & { status: TrackingStatus }>(
+  const result = await trackingDatabase().query<Shipment & { status: TrackingStatus }>(
     `SELECT s.code, s.origin_city, s.destination_city, to_char(s.estimated_delivery, 'YYYY-MM-DD') AS estimated_delivery,
        (SELECT e.status FROM tracking_events e WHERE e.shipment_code = s.code ORDER BY e.id DESC LIMIT 1) AS status
      FROM tracking_shipments s ORDER BY s.created_at DESC LIMIT 50`,
