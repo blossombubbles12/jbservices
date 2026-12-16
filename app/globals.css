@@ -407,7 +407,7 @@ html:has(.drawer[open]) { overflow: hidden; }
 }
 
 .testimonials { background: var(--steel-light); padding-block: clamp(42px, 7vw, 96px); }
-.testimonials h2 { margin-bottom: 26px; }
+.testimonials h2 { margin-bottom: 26px; color: #0f766e; }
 .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr)); gap: 16px; }
 .testimonial-card { display: grid; align-content: start; gap: 16px; height: 100%; padding: clamp(18px, 3vw, 32px); background: white; }
 .testimonial-stars { display: flex; gap: 4px; color: #885500; }

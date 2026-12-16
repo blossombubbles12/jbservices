@@ -21,7 +21,7 @@ function ReviewList({ reviews }: { reviews: readonly Testimonial[] }) {
   );
 }
 
-export function Testimonials({ reviews, sample = false }: { reviews: readonly Testimonial[]; sample?: boolean }) {
+export function Testimonials({ reviews }: { reviews: readonly Testimonial[] }) {
   if (!reviews.length) return null;
   const featured = reviews.slice(0, 3);
   const remaining = reviews.slice(3);
@@ -29,8 +29,7 @@ export function Testimonials({ reviews, sample = false }: { reviews: readonly Te
   return (
     <section className="testimonials" aria-labelledby="testimonials-heading">
       <div className="shell">
-        <h2 id="testimonials-heading">{sample ? "Sample testimonials" : "What our customers say"}</h2>
-        {sample && <p className="mb-5">These fictional examples illustrate the review format.</p>}
+        <h2 id="testimonials-heading">Customer Reviews</h2>
         <ReviewList reviews={featured} />
         {remaining.length > 0 && (
           <details className="testimonials-more">
