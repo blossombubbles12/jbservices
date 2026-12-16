@@ -9,9 +9,9 @@ const mainLinks: SiteLink[] = [
   { label: "Services", href: "/services" },
   { label: "Fleet", href: "/fleet" },
   { label: "Industries", href: "/industries" },
+  { label: "Track", href: "/track" },
   { label: "Case Studies", href: "/case-studies" },
   { label: "News", href: "/news" },
-  { label: "Track Shipment", href: "/track" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -24,6 +24,8 @@ export const navigation: NavigationItem[] = mainLinks.map((link) => {
 
   return children?.length ? { ...link, children } : link;
 });
+
+export const headerNavigation = navigation.filter(({ href }) => href !== "/case-studies");
 
 export const faqLink = { label: "Frequently Asked Questions", href: "/faq" };
 export const quoteLink = { label: "Get a Quote", href: "/quote" };
