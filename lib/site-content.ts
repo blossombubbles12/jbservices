@@ -31,6 +31,18 @@ const checklist = (heading: string, ...items: string[]): Checklist => ({ heading
 const block = (heading: string, text: string): ContentBlock => ({ heading, text });
 
 export const services: Entry[] = [
+  {
+    slug: "worldwide-shipping",
+    title: "Worldwide Shipping",
+    description: "Plan domestic and international freight with one JB tracking number for the shipment.",
+    service: "worldwide-shipping",
+    blocks: [
+      block("Plan your shipment", "Share the origin and destination countries, pickup and receiving cities, cargo dimensions and weight, and your target dates. JB can review the route, available arrangements, and delivery requirements with you."),
+      block("Coordinate each handoff", "Identify who releases the freight and who receives it. Provide any shipment references, appointment windows, and documentation requirements your shipping and receiving teams have confirmed."),
+      block("Follow shipment milestones", "Use the JB tracking number to check the latest confirmed milestone and view the shipment history as JB posts updates. Share the same number with your shipping and receiving teams."),
+    ],
+    checklist: checklist("Prepare an international inquiry", "Origin and destination cities and countries", "Commodity, packed dimensions, and weight", "Target dates and receiving requirements", "Known shipment references and documentation requirements"),
+  },
 
   {
     slug: "freight-transportation",

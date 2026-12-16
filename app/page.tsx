@@ -44,6 +44,15 @@ export default function Home() {
       <main id="main">
         <OrganizationData />
         <HeroSlider />
+        <section className="worldwide-strip">
+          <div className="shell worldwide-strip-inner">
+            <div><h2>Worldwide shipping</h2><p>Plan domestic and international freight with JB Trucking Services.</p></div>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/track" className="button primary">Track a Shipment</Link>
+              <Link href="/services/worldwide-shipping" className="text-link">Explore worldwide shipping</Link>
+            </div>
+          </div>
+        </section>
 
         <div className="freight-bar">
           <div className="shell freight-links">

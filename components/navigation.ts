@@ -11,6 +11,7 @@ const mainLinks: SiteLink[] = [
   { label: "Industries", href: "/industries" },
   { label: "Case Studies", href: "/case-studies" },
   { label: "News", href: "/news" },
+  { label: "Track Shipment", href: "/track" },
   { label: "Contact", href: "/contact" },
 ];
 
