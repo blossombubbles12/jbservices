@@ -1,6 +1,6 @@
 import { businessContact, directionsUrl, whatsappUrl } from "@/lib/business-contact";
 
-export function BusinessContact({ email }: { email?: string }) {
+export function BusinessContact() {
   const { street, city, state, postalCode, main, mobile } = businessContact;
 
   return (
@@ -13,7 +13,7 @@ export function BusinessContact({ email }: { email?: string }) {
       <a href={`tel:${main.number}`}>Main phone {main.display}</a>
       <a href={`tel:${mobile.number}`}>Mobile {mobile.display}</a>
       <a href={whatsappUrl}>Message on WhatsApp <span aria-hidden="true">↗</span></a>
-      {email && <a href={`mailto:${email}`}>{email}</a>}
+      {[businessContact.infoEmail, businessContact.contactEmail].map((email) => <a key={email} href={`mailto:${email}`}>{email}</a>)}
     </address>
   );
 }

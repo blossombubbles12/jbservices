@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { businessContact } from "@/lib/business-contact";
 import { BusinessContact } from "@/components/business-contact";
 import { ContactForm } from "@/components/contact-form";
 import { ContentBlocks, EntryList, InteriorHero, QuoteBand } from "@/components/interior";
@@ -29,7 +30,7 @@ export default async function SectionPage({ params }: Props) {
   const { section } = await params;
   const content = getSection(section);
   if (!content) notFound();
-  const contactEmail = process.env.CONTACT_EMAIL?.trim() || process.env.QUOTE_EMAIL?.trim();
+  const contactEmail = process.env.CONTACT_EMAIL?.trim() || businessContact.contactEmail;
 
   return (
     <main id="main">
@@ -41,7 +42,7 @@ export default async function SectionPage({ params }: Props) {
             <p>Use this form for general questions, service inquiries, and shipment follow-ups.</p>
             <p>For a new shipment, use the freight quote form to provide your route, cargo, and timing.</p>
             <Link className="text-link" href="/quote">Go to the freight quote form</Link>
-            <BusinessContact email={contactEmail} />
+            <BusinessContact />
           </div>
           <ContactForm email={contactEmail} />
         </section>

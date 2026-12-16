@@ -4,6 +4,8 @@ export const businessContact = {
   state: "TX",
   postalCode: "78219",
   country: "US",
+  infoEmail: "info@jbtruckingservices.com",
+  contactEmail: "contactus@jbtruckingservices.com",
   main: { display: "(210) 600-6816", number: "+12106006816" },
   mobile: { display: "(281) 236-0104", number: "+12812360104" },
 };

@@ -22,10 +22,7 @@ const sampleQuotes = [
   "The pickup and delivery details were easy to share with everyone involved.",
 ];
 
-export const showSampleTestimonials =
-  testimonials.length === 0 &&
-  (process.env.VERCEL_ENV === "preview" ||
-    (!process.env.VERCEL_ENV && process.env.NODE_ENV === "development"));
+export const showSampleTestimonials = testimonials.length === 0;
 
 export const sampleTestimonials: readonly Testimonial[] = sampleQuotes.map((quote, index) => ({
   id: `sample-${index + 1}`,

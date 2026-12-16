@@ -14,7 +14,7 @@ const groups = [
 ];
 
 export function Footer() {
-  const email = process.env.CONTACT_EMAIL?.trim() || process.env.QUOTE_EMAIL?.trim();
+
   const socials = [
     { label: "LinkedIn", url: process.env.LINKEDIN_URL },
     { label: "Facebook", url: process.env.FACEBOOK_URL },
@@ -25,7 +25,7 @@ export function Footer() {
       <div className="shell footer-brand-row">
         <div><Brand /><p>Trucking, freight transportation, and logistics support for businesses.</p></div>
         <div>
-          <BusinessContact email={email} />
+          <BusinessContact />
           {socials.length > 0 && <div className="footer-contact">{socials.map(({ label, url }) => <a key={label} href={url}>{label}</a>)}</div>}
         </div>
       </div>

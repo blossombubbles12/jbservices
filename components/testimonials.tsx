@@ -30,7 +30,7 @@ export function Testimonials({ reviews, sample = false }: { reviews: readonly Te
     <section className="testimonials" aria-labelledby="testimonials-heading">
       <div className="shell">
         <h2 id="testimonials-heading">{sample ? "Sample testimonials" : "What our customers say"}</h2>
-        {sample && <p className="mb-5">Design preview. These reviews and ratings are fictional.</p>}
+        {sample && <p className="mb-5">These fictional examples illustrate the review format.</p>}
         <ReviewList reviews={featured} />
         {remaining.length > 0 && (
           <details className="testimonials-more">
